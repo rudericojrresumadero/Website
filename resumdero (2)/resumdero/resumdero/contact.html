@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head> 
+    <title>Contact Us | RUEDVINJAY'S BITES</title>
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="contact.html" class="logo">RUEDVINJAY'S BITES</a>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Products & Menu</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-page" style="background-image: url(menu\ bg.png);">
+            <div class="container">
+                <div id="topMessage" style="margin-bottom: 30px; padding: 15px; color: white; border-radius: 8px; font-weight: 600; display: none; text-align: center;">
+                    </div>
+                <h2>We'd Love to Hear From You!</h2>
+                
+                <div class="contact-layout">
+                    
+                    <div class="contact-form" style="background-image: url(menu\ bg.png);">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm" action="#" method="POST"> 
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message/Inquiry</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="button primary-button">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info" style="background-image: url(menu\ bg.png);">
+                        <h3>Find & Follow Us</h3>
+                        <p><strong>Phone for Orders:</strong> (123) 456-7890</p>
+                        <p><strong>General Inquiries:</strong> info@ruedvinjaysbites.com</p>
+                        <p><strong>Visit Our Location:</strong></p>
+                        <p>123 Quick Street, Flavor Town, PH</p>
+                        
+                        <h3 style="margin-top: 40px;">Business Hours</h3>
+                        <p><strong>Monday - Friday:</strong> 10:00 AM - 10:00 PM</p>
+                        <p><strong>Saturday - Sunday:</strong> 11:00 AM - 11:00 PM</p>
+                        
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.77457743958!2d-122.0842496846939!3d37.4220040798226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb5625d97f1f9%3A0xf6f6f966f3f0d462!2sGoogleplex!5e0!3m2!1sen!2sph!4v1633596767850!5m2!1sen!2sph" 
+                            width="100%" 
+                            height="200" 
+                            style="border:0; margin-top: 15px;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="Map of our location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 RUEDVINJAY'S BITES. All rights reserved. | <a href="contact.html">Terms & Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            // Select the message container at the top
+            const topMessage = document.getElementById('topMessage');
+
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    // Prevent the form from submitting (this is a mock submission)
+                    event.preventDefault();
+
+                    // Clear any previous messages and hide the container
+                    topMessage.style.display = 'none';
+
+                    // Perform validation
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const message = document.getElementById('message').value.trim();
+
+                    if (name === "" || email === "" || message === "") {
+                        topMessage.textContent = '❌ Please fill out all required fields.';
+                        topMessage.style.backgroundColor = 'rgba(255, 0, 0, 0.8)'; // Red for error
+                        topMessage.style.display = 'block'; // Show the message
+                        return; 
+                    }
+                    
+                    // Success (Mock Submission)
+                    topMessage.textContent = '✅ Message acknowledged! We will get back to you soon.';
+                    topMessage.style.backgroundColor = 'rgba(30, 150, 30, 0.9)'; // Green for success
+                    topMessage.style.display = 'block'; // Show the message
+
+                    // Clear the form fields
+                    form.reset();
+
+                    // Hide the message after a few seconds
+                    setTimeout(() => {
+                        topMessage.style.display = 'none';
+                    }, 6000); 
+                });
+            }
+        });
+    </script>
+    </body>
+</html>

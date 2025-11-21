@@ -1,0 +1,219 @@
+/* --- Global Styles & Reset --- */
+:root {
+    /* Main Brand Colors (Easy to edit!) */
+    --primary-color: #140d0c; /* Bright Red - perfect for fast food */
+    --secondary-color: #110d0c; /* Dark Navy/Gray for text & background */
+    --light-color: #0e0c0c; 
+    --text-color: #9e6262;
+    --font-family: 'Poppins', sans-serif;
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #8f5858;
+    display: flex; /* For sticky footer on all pages */
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: url(Orange\ and\ Brown\ Burger\ Food\ Instagram\ Post.png);
+}
+nav .logo {
+    color: #000;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    border: #0e0a0a;
+}
+.container .logo{
+    color: #070606;
+}
+
+/* --- Utility Classes & Buttons --- */
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px 5px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+}
+
+
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: rgb(2, 1, 1);
+    border: 2px solid var(--primary-color);
+}
+
+.primary-button:ho  ver {
+    background-color: hsl(0, 86%, 65%); /* Darker red */
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background-color:#dbbebe;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.secondary-button:hover {
+    background-color: var(--primary-color);
+    color: rgb(142, 12, 12);
+}
+
+/* --- Header & Navigation (Shared) --- */
+header {
+    background-color: rgb(241, 229, 229);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    
+}
+.container h2{
+    color: #000;
+}
+
+.logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin: 0 15px;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* Active/Hover Underline Effect */
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--primary-color);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+
+/* --- Main Content Layout --- */
+main {
+    flex-grow: 1; /* Pushes footer to the bottom */
+}
+
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* --- PRODUCTS PAGE STYLES --- */
+
+.viewport {
+    padding: 0 20px;
+    background-color: #fad7d7;
+}   
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 3px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-details {
+    padding: 20px;
+}
+
+.product-details h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.product-details p {
+    color: #0c0b0b;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 15px;
+}
+.container p{
+    color: #000;
+
+}

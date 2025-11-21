@@ -1,0 +1,317 @@
+/* --- Global Styles & Reset --- */
+:root {
+    /* Main Brand Colors (Easy to edit!) */
+    --primary-color: #140d0c; /* Bright Red - perfect for fast food */
+    --secondary-color: #110d0c; /* Dark Navy/Gray for text & background */
+    --light-color: #0e0c0c; 
+    --text-color: #1e1616;
+    --font-family: 'Poppins', sans-serif;
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #8f5858;
+    display: flex; 
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: url(Orange\ and\ Brown\ Burger\ Food\ Instagram\ Post.png);
+} /* Closing curly brace added here */
+
+nav .logo {
+    color: #000;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    /* border: #0c0505; Removed invalid border property */
+}
+.container .logo{
+    color: #0f0707;
+}
+
+/* --- Utility Classes & Buttons --- */
+.button {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px 5px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: rgb(194, 183, 183);
+    border: 2px solid var(--primary-color);
+}
+
+.primary-button:hover {
+    background-color: hsl(0, 86%, 65%); /* Darker red */
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background-color:#dbbebe;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.secondary-button:hover {
+    background-color: var(--primary-color);
+    color: rgb(142, 12, 12);
+}
+
+/* --- Header & Navigation (Shared) --- */
+header {
+    background-color: rgb(232, 225, 225);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+.container h2{
+    color: #000;
+}
+
+.logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin: 0 15px;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+/* Active/Hover Underline Effect */
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--primary-color);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+}
+
+
+/* --- Main Content Layout --- */
+main {
+    flex-grow: 1; /* Pushes footer to the bottom */
+}
+
+section {
+    /* ADJUSTED: Reduced top padding to move the heading up */
+    padding: 40px 0 80px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* --- ABOUT US STYLES --- */
+
+.about-content {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 20px;
+}
+
+.about-text {
+    flex: 1;
+    margin-top: 10px;
+}
+.about .container h2{
+    /* This margin-top: 0% is fine, but the main adjustment is on the section padding */
+    margin-top: 0%;
+}
+.about-text p {
+    margin-bottom: 20px;
+    font-size: 30px;
+    line-height: 1.8;
+    color: #ebc7c7;
+}
+
+.about-image {
+    flex: 1;
+    border-width: 20px;
+}
+.about-text a{
+    margin-top: 10px;
+    text-align: center;
+    margin-right: 0px;
+}
+.team-box h2{
+    margin-top: 50px;
+    font-size: 100px;
+    /* Note: This rule targets an H2 inside .team-box, but your HTML uses H3 there. */
+}
+.button{
+    font-size: 20px;
+    padding: 12px 24px;
+    margin-right: 50px ;
+}
+.about-image img {
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(168, 104, 104, 0.1);
+    margin-left: 100px;
+    border-width: 50px;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    margin-top: auto;
+}
+.team-box {
+    background-color: #361c1c;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    margin-left: auto;
+    text-align: center;
+    color: #ffecec;
+    box-shadow: 0 10px 20px rgba(168, 104, 104, 0.2);
+    width: 300px;
+}
+
+/* Each Member Box */
+/* --- Team Sidebar Right With Images --- */
+
+/* Each Member Box - Use a general class if possible, or target individually */
+.member1,
+.team-box .member2,
+.team-box .member3,
+.team-box .member4,
+.team-box .member5 {
+    border: 2px solid #ffb3b3;
+    padding: 0; 
+    height: 200px;
+    width: 200px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    text-align: center;
+    padding-left: 0%;
+    background: rgba(255,255,255,0.08);
+    transition: 0.3s ease;
+    margin-right: auto;
+    margin-left: auto;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.member1 {
+    background-image: none; 
+}
+
+/* Member Image Styling - This section is the MOST IMPORTANT for fitting the image */
+.team-box .member1 img,
+.team-box .member2 img,
+.team-box .member3 img,
+.team-box .member4 img,
+.team-box .member5 img {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+    border-radius: 10px; 
+    margin-bottom: 0; 
+}
+
+/* Name Text - Adjust to sit at the bottom or over the image */
+/* Note: You have conflicting styles for .team-box .member p and separate member styles. I've left your original in place but noted the conflict. If you are using p and h4, you need to target them separately. */
+.team-box .member p {
+    position: absolute; /* This style won't work correctly as .member p does not exist in your HTML */
+    bottom: 5px;
+    background: rgba(0, 0, 0, 0.5); 
+    width: 100%;
+    margin: 0;
+    font-weight: 600;
+    color: #ffecec;
+    padding: 3px 0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+/* Member Image Styling */
+/* Note: .team-box .member img is not matching your HTML structure (.member1 img, etc.) */
+.team-box .member img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+/* Name Text */
+/* Note: .team-box .member p is not matching your HTML structure (.member1 p, etc.) */
+.team-box .member p {
+    margin: 0;
+    font-weight: 600;
+    color: #ffecec;
+}
+
+.team-box .member:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-3px);
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+    .team-box {
+        width: 100%;
+        margin-left: 0;
+    }
+}
